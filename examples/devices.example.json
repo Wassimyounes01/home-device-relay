@@ -1,0 +1,17 @@
+{
+  "living-room": {
+    "ip": "192.168.50.20",
+    "actions": {
+      "power-on": {"kind": "roku", "key": "PowerOn"},
+      "power-off": {"kind": "roku", "key": "PowerOff"},
+      "wake": {"kind": "wake", "mac": "02:00:00:00:00:01"}
+    }
+  },
+  "media-bridge": {
+    "ip": "192.168.50.21",
+    "actions": {
+      "status": {"kind": "http", "path": "/status", "method": "GET", "port": 8080},
+      "off": {"kind": "http", "path": "/power", "method": "POST", "port": 8080, "body": {"action": "off"}}
+    }
+  }
+}

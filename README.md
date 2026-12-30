@@ -4,6 +4,18 @@
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Device setup](#device-setup) · [Local queue](#local-queue) · [Phone setup](#phone-setup) · [Job states](#job-states)
 
+## Can you test a TV shortcut without switching on the TV?
+
+A family wants one shortcut for turning on the living-room TV. With the included example inventory, the request `living-room power-on` returns `simulated`. This lets you check that the name and action are recognized before sending anything to the television.
+
+- **Check a new shortcut** — Try a supported TV action in simulation. Catch a misspelled room or unknown command before connecting the control.
+- **Organize several devices** — Keep the TV and a media bridge in separate inventory entries. Update the local address in one place when a device moves.
+
+> [!TIP]
+> Inspect [the fictional devices](examples/devices.example.json). Run `python -m home_device_relay run living-room power-on --inventory examples/devices.example.json` in simulation mode.
+
+A simulation confirms the local request. It cannot prove a real TV is reachable or supports the selected action.
+
 ## Quick start
 
 Use **Python 3.11+ with SQLite** from the repository root. Try a simulation before connecting a device.

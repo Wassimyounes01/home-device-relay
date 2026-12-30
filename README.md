@@ -16,6 +16,18 @@ A family wants one shortcut for turning on the living-room TV. With the included
 
 A simulation confirms the local request. It cannot prove a real TV is reachable or supports the selected action.
 
+## Keep a delayed TV command from firing after everyone leaves
+
+A shortcut that waits indefinitely for an offline controller can deliver a power command long after the person who requested it has left the room.
+
+**Worked example** — Using the sample inventory and simulation, queue `living-room power-off` while the relay is stopped. Leave it unclaimed for more than two minutes, then check the job status. Expect `expired`. Now let the relay request its next job. It should skip the old command. Submit a fresh request under a new ID and check for `simulated`.
+
+**What you gain** — You can test how the queue handles stale commands without affecting a television. A claimed job with a missing acknowledgement instead becomes `unknown` after its deadline.
+
+**When to keep it simple** — For one device in reach, a remote is simpler. A simulated result cannot confirm the TV’s physical state.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 ## Quick start
 
 Use **Python 3.11+ with SQLite** from the repository root. Try a simulation before connecting a device.
